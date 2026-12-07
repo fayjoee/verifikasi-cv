@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifikasi CV Fayyadh</title>
+<style>
+/* Polos hitam-putih: tanpa bayangan, garis tipis, satu jenis huruf */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#666;--line:#d0d0d0;--soft:#f3f3f3}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:18px;margin:0 0 12px}
+.mute{color:var(--mute)}
+.mono,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.hide{display:none!important}
+.top{border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:24px;font-size:14px}
+.top b{letter-spacing:.02em}
+.lede{margin:0;max-width:60ch}
+.box{border:1px solid var(--line);margin-top:20px}
+.boxhead{display:flex;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.boxhead b{display:block;font-size:clamp(20px,4.4vw,26px);line-height:1.15}
+.boxhead span{font-size:14px}
+.boxbody{padding:16px 18px}
+.mark{flex:none;width:40px;height:40px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.pv{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.pv img{flex:none;width:min(100%,500px);scroll-snap-align:start;border:1px solid var(--line);background:#fff}
+.note{font-size:14px;margin:8px 0 0}
+.card{border:1px solid var(--line);margin-top:28px}
+.card h2{margin:16px 18px 0}
+.drop{display:grid;place-items:center;text-align:center;gap:10px;padding:28px 18px;border:1px dashed var(--line);margin:16px 18px 18px;cursor:pointer}
+.drop.over,.drop:hover{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:#fff;color:var(--ink);font:600 15px inherit;font-family:inherit;border:1px solid var(--ink);cursor:pointer}
+.btn:focus-visible,.drop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.res{display:none;padding:16px 18px 18px}.res.show{display:block}
+.verdict{display:flex;gap:14px;align-items:center;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.verdict.bad{border:2px solid var(--ink)}
+.verdict b{display:block;font-size:clamp(24px,5vw,30px);line-height:1.1;letter-spacing:.02em}
+.verdict span{font-size:15px}
+.checks{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--soft)}
+.checks li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.checks i{font-style:normal;font-weight:700;width:22px;height:22px;display:grid;place-items:center;font-size:13px;border:1.5px solid var(--ink)}
+.checks .y i{background:#fff}
+.checks small{display:block;color:var(--mute)}
+.again{margin-top:14px;background:none;color:var(--ink)}
+.busy{display:none;padding:24px;text-align:center}.busy.show{display:block}
+.info{margin-top:32px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.key{border:1px solid var(--line);padding:12px 14px;color:inherit;text-decoration:none;display:block}
+a.key:hover{background:var(--soft)}
+.key b{display:block;margin-bottom:2px}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--ink);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top"><b>VERIFIKASI TANDA TANGAN ELEKTRONIK</b><br><span class="mute">Tugas STIK3053 Keamanan Informasi · Teknik Komputer USK</span></header>
+
+<section id="docView" class="hide">
+  <h1 id="docTitle">Dokumen terdaftar</h1>
+  <p class="lede mute">Kode QR yang kamu pindai menunjuk ke dokumen berikut.</p>
+  <div class="box" style="margin-top:20px">
+    <div class="boxhead"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 21l5 5 11-12" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      <div><b>Dokumen terdaftar</b><span id="regSub">Ditandatangani secara elektronik</span></div></div>
+    <div class="boxbody"><dl id="regDl"></dl></div>
+  </div>
+  <h2 style="margin-top:30px">Pratinjau dokumen asli</h2>
+  <div class="pv" id="pv"></div>
+  <p class="note mute">Untuk CV <b>cetak</b>: cocokkan isinya dengan pratinjau ini. Untuk file <b>PDF</b>: periksa secara kriptografis di bawah.</p>
+</section>
+
+<section id="homeView">
+  <h1>Cek keaslian CV Fayyadh Tajuzzaman</h1>
+  <p class="lede mute">Pindai kode QR pada CV, atau pilih file PDF CV yang kamu terima. Pemeriksaan berjalan di perangkatmu sendiri, jadi file tidak dikirim ke mana pun.</p>
+</section>
+
+<section class="card" aria-live="polite">
+  <h2 id="upTitle">Periksa file PDF</h2>
+  <label class="drop" id="drop" for="file" tabindex="0">
+    <strong>Pilih atau seret file PDF CV ke sini</strong>
+    <span class="btn">Pilih file</span>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf">
+  <div class="busy mute" id="busy">Memeriksa tanda tangan…</div>
+  <div class="res" id="res"></div>
+</section>
+
+<section class="info">
+  <h2>Cara pemeriksaan</h2>
+  <ol class="steps">
+    <li>Kode QR di CV membuka halaman ini langsung ke catatan dokumennya.</li>
+    <li>File PDF yang dipilih di-hash dengan SHA-256, lalu tanda tangannya dicek dengan kunci publik resmi pemilik CV.</li>
+    <li>File juga harus sama dengan dokumen terdaftar dan tidak direvisi setelah ditandatangani.</li>
+  </ol>
+</section>
+<footer class="mute">Tugas STIK3053 Keamanan Informasi · Teknik Komputer USK. Tanda tangan ini memakai kunci pribadi penulis, bukan sertifikat elektronik dari BSrE/PSrE.</footer>
+</div>
+<script>
+{
+/* Verifikasi ECDSA & EC-Schnorr P-256 di browser (BigInt, tanpa library). */
+const P=0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFn;
+const A=P-3n;
+const B=0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604Bn;
+const N=0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551n;
+const G=[0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296n,
+         0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5n];
+const TRUSTED={
+  ECDSA:{owner:"Fayyadh Tajuzzaman",Q:"04c38e5fff4e8293375b264066ce3ba0b1be74fae648440c674b4d8665eb812c55e81f6bd6617bd8bb2aa046e91586565d3e63d7df6e05d8d8b2f3eb8dc7d24a61"},
+  Schnorr:{owner:"Fayyadh Tajuzzaman",Q:"04c9335132e9bfab130637700c9f73f9dfaccd12303cef82238415786b19044a90e42e60c0f878bcfd70cf8cf333c0aced7b2863d2e48bc900a1f43aa60469e5a4"}
+};
+const mod=(a,m)=>((a%m)+m)%m;
+function inv(a,m){let[o,r]=[mod(a,m),m],[x,y]=[1n,0n];while(r){const q=o/r;[o,r]=[r,o-q*r];[x,y]=[y,x-q*y];}return mod(x,m);}
+const onCurve=pt=>pt&&mod(pt[1]*pt[1]-(pt[0]**3n+A*pt[0]+B),P)===0n;
+function add(p1,p2){
+  if(!p1)return p2;if(!p2)return p1;
+  const[x1,y1]=p1,[x2,y2]=p2;
+  if(x1===x2&&mod(y1+y2,P)===0n)return null;
+  const l=(x1===x2&&y1===y2)?mod((3n*x1*x1+A)*inv(2n*y1,P),P):mod((y2-y1)*inv(x2-x1,P),P);
+  const x3=mod(l*l-x1-x2,P);return[x3,mod(l*(x1-x3)-y1,P)];
+}
+function mul(k,pt){let r=null,a=pt;k=mod(k,N);while(k>0n){if(k&1n)r=add(r,a);a=add(a,a);k>>=1n;}return r;}
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
+const unhex=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
+const big=b=>b.length?BigInt("0x"+hex(b)):0n;
+const be32=x=>unhex(x.toString(16).padStart(64,"0"));
+async function sha(bytes){return new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));}
+function pub(h){const b=unhex(h);if(b.length!==65||b[0]!==4)throw Error("format kunci publik salah");const Q=[big(b.slice(1,33)),big(b.slice(33))];if(!onCurve(Q))throw Error("kunci publik tidak di kurva");return Q;}
+function der(b){if(b[0]!==0x30)throw Error("DER salah");let i=2;const o=[];for(let j=0;j<2;j++){if(b[i]!==2)throw Error("DER salah");const l=b[i+1];o.push(big(b.slice(i+2,i+2+l)));i+=2+l;}return o;}
+
+async function verifyEcdsa(msg,[r,s],Q){
+  if(r<1n||r>=N||s<1n||s>=N)return false;
+  const z=big(await sha(msg)),w=inv(s,N);
+  const X=add(mul(z*w%N,G),mul(r*w%N,Q));
+  return !!X&&mod(X[0],N)===r;
+}
+async function verifySchnorr(msg,[e,s],Q,Qhex){
+  if(e<1n||e>=N||s<1n||s>=N)return false;
+  const eQ=mul(e,Q);const R=add(mul(s,G),eQ&&[eQ[0],mod(-eQ[1],P)]);
+  if(!R)return false;
+  const qb=unhex(Qhex),buf=new Uint8Array(32+qb.length+msg.length);
+  buf.set(be32(R[0]),0);buf.set(qb,32);buf.set(msg,32+qb.length);
+  return mod(big(await sha(buf)),N)===e;
+}
+function pdfStr(s){return s.replace(/\\([0-7]{1,3}|.)/g,(_,c)=>/^[0-7]+$/.test(c)?String.fromCharCode(parseInt(c,8)):({n:"\n",r:"\r",t:"\t",b:"\b",f:"\f"}[c]??c));}
+function readMeta(bytes){
+  let txt="";for(let i=0;i<bytes.length;i+=8192)txt+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  for(const scheme of ["ECDSA","Schnorr"]){
+    const re=new RegExp("/"+scheme+"_(\\w+) \\(((?:\\\\.|[^\\\\)])*)\\)","g");const m={};let x;
+    while((x=re.exec(txt)))m[x[1]]=pdfStr(x[2]);
+    if(m.Signature&&m.SignedLength)return{scheme,m,txt};
+  }
+  return null;
+}
+async function verifyPdf(bytes){
+  const out={checks:[]};
+  const meta=readMeta(bytes);
+  if(!meta){out.valid=false;out.reason="Tidak ditemukan tanda tangan digital di file ini.";return out;}
+  const{scheme,m,txt}=meta;out.scheme=scheme;out.signer=m.Signer;out.signedAt=m.SignedAt;
+  const L=parseInt(m.SignedLength,10);
+  const trusted=TRUSTED[scheme];
+  const signed=bytes.subarray(0,Math.min(L,bytes.length));
+  out.sha256=hex(await sha(signed));
+  out.fp=hex(await sha(unhex(m.PublicKey))).slice(0,16).toUpperCase();
+  const keyOk=m.PublicKey.toLowerCase()===trusted.Q;
+  let sigOk=false;
+  try{
+    const Q=pub(trusted.Q),sb=unhex(m.Signature);
+    sigOk=L<=bytes.length&&(scheme==="ECDSA"?await verifyEcdsa(signed,der(sb),Q)
+      :await verifySchnorr(signed,[big(sb.slice(0,32)),big(sb.slice(32,64))],Q,trusted.Q));
+  }catch(e){sigOk=false;}
+  const eofs=(txt.slice(L).match(/%%EOF/g)||[]).length;
+  out.checks=[
+    {ok:keyOk,t:"Kunci penandatangan dikenali",d:keyOk?`Cocok dengan kunci resmi ${trusted.owner}`:"Kunci di dalam file bukan kunci resmi pemilik CV"},
+    {ok:sigOk,t:"Tanda tangan cocok dengan isi CV",d:sigOk?`${scheme} P-256 / SHA-256 terverifikasi`:"Isi CV berbeda dari yang ditandatangani"},
+    {ok:eofs===1,t:"Tidak ada perubahan setelah ditandatangani",d:eofs===1?"Tidak ada revisi tambahan":`Ditemukan ${eofs-1} revisi setelah tanda tangan`},
+  ];
+  out.valid=out.checks.every(c=>c.ok);
+  return out;
+}
+
+
+const REG={"cv-ecdsa": {"scheme": "ECDSA", "title": "Curriculum Vitae – Fayyadh Tajuzzaman", "signer": "Fayyadh Tajuzzaman", "signedAt": "2026-12-07 18:09 WIB", "file": "CV_FAYYADH_TAJUZZAMAN_signed.pdf", "sha256": "629a67cc31b0ed34245b3a79e91edc6f04050e48df406fa5798dc16bf29609e3", "sig": "304402206edd920f7a9c7ea41bba0d55527f1d79e34cb3e2189cb184e8fc4796127c53fe02200fa7f0bf4bc0f71754ad2c1a2c743b6d833875b844ef370d3145839f35e3fae6", "pages": ["pv/cv-ecdsa-1.jpg", "pv/cv-ecdsa-2.jpg"]}, "cv-schnorr": {"scheme": "Schnorr", "title": "Curriculum Vitae – Fayyadh Tajuzzaman", "signer": "Fayyadh Tajuzzaman", "signedAt": "2026-12-07 18:09 WIB", "file": "CV_FAYYADH_TAJUZZAMAN_schnorr_signed.pdf", "sha256": "629a67cc31b0ed34245b3a79e91edc6f04050e48df406fa5798dc16bf29609e3", "sig": "cfff5d06339ace7c3f106a401d6287c137a49c9fb98eb285c190d68dd005d2d2fa811619206c26b66530194a8de472f61d7227a7e319e3ec1073f1bc7e3b623f", "pages": ["pv/cv-schnorr-1.jpg", "pv/cv-schnorr-2.jpg"]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"–").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label=s=>s==="Schnorr"?"EC-Schnorr":"ECDSA";
+const stamp=ok=>`<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/>${ok?'<path d="M12 21l5 5 11-12" fill="none" stroke="currentColor" stroke-width="3"/>':'<path d="M13 13l14 14M27 13L13 27" stroke="currentColor" stroke-width="3"/>'}</svg>`;
+let active=null;
+function route(){
+  const id=location.hash.slice(1);active=REG[id]||null;
+  $("docView").classList.toggle("hide",!active);$("homeView").classList.toggle("hide",!!active);
+  $("upTitle").textContent=active?"Punya file PDF-nya? Periksa di sini":"Periksa file PDF";
+  if(active){
+    $("docTitle").textContent=active.title;
+    $("regSub").textContent=`Ditandatangani secara elektronik oleh ${active.signer}`;
+    $("regDl").innerHTML=[["Penanda tangan",active.signer],["Waktu",active.signedAt],["Skema",label(active.scheme)+" P-256 / SHA-256"],["SHA-256 dokumen",active.sha256],["Tanda tangan",active.sig],["Nama file",active.file]]
+      .map(([k,v],i)=>`<dt>${esc(k)}</dt><dd${i>2?' class="mono"':''}>${esc(v)}</dd>`).join("");
+    $("pv").innerHTML=active.pages.map((p,i)=>`<img src="${esc(p)}" alt="Halaman ${i+1} CV asli" loading="lazy">`).join("");
+  }
+  reset();window.scrollTo(0,0);
+}
+function reset(){$("res").classList.remove("show");$("drop").style.display="";$("file").value="";}
+async function handle(f){
+  if(!f)return;
+  $("drop").style.display="none";$("res").classList.remove("show");$("busy").classList.add("show");
+  let r;
+  try{r=await verifyPdf(new Uint8Array(await f.arrayBuffer()));}
+  catch(e){r={valid:false,reason:"File tidak dapat dibaca sebagai PDF.",checks:[]};}
+  if(active&&r.scheme){
+    const same=r.sha256===active.sha256&&r.scheme===active.scheme;
+    r.checks.push({ok:same,t:"Sama dengan dokumen yang terdaftar",d:same?"Sidik jari SHA-256 cocok dengan catatan QR ini":"File ini bukan dokumen yang ditunjuk kode QR"});
+    r.valid=r.checks.every(c=>c.ok);
+  }
+  $("busy").classList.remove("show");
+  const ok=r.valid;
+  $("res").innerHTML=`
+   <div class="verdict ${ok?"ok":"bad"}">${stamp(ok)}<div><b>${ok?"VALID":"TIDAK VALID"}</b><span>${ok?"CV asli dan belum diubah sejak ditandatangani.":esc(r.reason||"CV ini sudah diubah atau tidak ditandatangani oleh pemiliknya.")}</span></div></div>
+   ${r.checks.length?`<ul class="checks">${r.checks.map(c=>`<li class="${c.ok?"y":"n"}"><i>${c.ok?"✓":"✕"}</i><div>${esc(c.t)}<small>${esc(c.d)}</small></div></li>`).join("")}</ul>`:""}
+   ${r.scheme?`<dl><dt>File</dt><dd>${esc(f.name)}</dd><dt>Penanda tangan</dt><dd>${esc(r.signer)}</dd><dt>Waktu</dt><dd>${esc(r.signedAt)}</dd><dt>Skema</dt><dd>${label(r.scheme)} P-256 / SHA-256</dd><dt>SHA-256</dt><dd class="mono">${esc(r.sha256)}</dd></dl>`:""}
+   <button class="btn again" id="again" type="button">Periksa file lain</button>`;
+  $("res").classList.add("show");
+  $("again").addEventListener("click",reset);
+}
+$("file").addEventListener("change",e=>handle(e.target.files[0]));
+const d=$("drop");
+d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
+["dragenter","dragover"].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add("over");}));
+["dragleave","drop"].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove("over");}));
+d.addEventListener("drop",e=>handle(e.dataTransfer.files[0]));
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
